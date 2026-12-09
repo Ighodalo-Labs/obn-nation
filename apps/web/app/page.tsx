@@ -24,6 +24,14 @@ const STEPS = [
   { n: '3', color: 'bg-brand-green', title: 'It goes live', text: 'Approved items join the regional pool, ready for buyers in your community.' },
 ];
 
+/** Hero slides. To use the client's real photos, change only `src` and `alt` here. Each slide shows its own text. */
+const HERO_SLIDES = [
+  { src: '/photos/living-room.webp', pos: 'object-[70%_50%]', alt: 'A sofa and coffee table in a tidy living room', kicker: 'One Beta Nation', lines: ['Someone near you', 'needs what you don’t.'], body: 'List an item in minutes. An admin checks it. Then it is ready for buyers in your community.' },
+  { src: '/photos/tv-wall.webp', pos: 'object-[50%_45%]', alt: 'A TV on the wall of a living room', kicker: 'TVs and electronics', lines: ['Give your TV', 'a new home.'], body: 'Add photos and a short video of the real item. We check every listing before anyone sees it.' },
+  { src: '/photos/kitchen.webp', pos: 'object-center', alt: 'A kitchen with a washing machine and fridge', kicker: 'Fridges and kitchen', lines: ['Still working?', 'Someone needs it.'], body: 'Fridges, cookers and washing machines. If it works, list it today and let your region help it find a buyer.' },
+  { src: '/photos/devices.webp', pos: 'object-[40%_55%]', alt: 'A phone, tablet and laptop on a wooden table', kicker: 'Phones and computers', lines: ['Sell safely.', 'Your number stays private.'], body: 'Buyers never see your phone number. A trusted admin in your region handles the contact.' },
+] as const;
+
 const TILES = [
   { label: 'Phones', src: '/photos/devices.webp', alt: 'A phone, tablet and laptop on a wooden table', span: 'sm:row-span-2', pos: 'object-[30%_50%]' },
   { label: 'TVs', src: '/photos/tv-wall.webp', alt: 'A TV on the wall of a tidy living room', span: 'sm:col-span-2', pos: 'object-[50%_42%]' },
@@ -115,39 +123,42 @@ export default function Home() {
         </div>
       </header>
 
-      {/* Hero: full photo, one clear message, one clear action */}
-      <section className={`${BLEED} relative isolate overflow-hidden bg-[#0A0A0A]`}>
+      {/* Hero: full photo, each slide with its own message, one clear action */}
+      <section className={`${BLEED} relative isolate overflow-hidden bg-[#0A0A0A]`} aria-roledescription="carousel" aria-label="What you can list">
         <div className="absolute inset-0 -z-20" aria-hidden="true">
-          {[
-            ['/photos/living-room.webp', 'object-[70%_50%]'],
-            ['/photos/tv-wall.webp', 'object-[50%_45%]'],
-            ['/photos/kitchen.webp', 'object-center'],
-            ['/photos/devices.webp', 'object-[40%_55%]'],
-          ].map(([src, pos], i) => (
-            <Image key={src} src={src} alt="" fill priority={i === 0} sizes="100vw" className={`slide object-cover ${pos}`} style={{ animationDelay: `calc(var(--intro) + ${i * 6}s - 0.5s)` }} />
+          {HERO_SLIDES.map((h, i) => (
+            <Image key={h.src} src={h.src} alt="" fill priority={i === 0} sizes="100vw" className={`slide object-cover ${h.pos}`} style={{ animationDelay: `calc(var(--intro) + ${i * 6}s - 0.5s)` }} />
           ))}
         </div>
         <div className="absolute inset-0 -z-10 bg-[#0A0A0A]/45 md:hidden" aria-hidden="true" />
         <div className="absolute inset-0 -z-10 bg-gradient-to-r from-[#0A0A0A]/80 via-[#0A0A0A]/40 to-transparent" aria-hidden="true" />
         <div className="absolute inset-0 -z-10 bg-gradient-to-t from-[#0A0A0A]/50 via-transparent to-transparent" aria-hidden="true" />
         <div className={`${INNER} flex min-h-[calc(100svh-4.5rem)] flex-col justify-center pb-24 pt-16`}>
-          <p className="hero-fade mb-6 flex items-center gap-3 text-xs font-semibold uppercase tracking-[0.14em] text-white/80" style={{ ['--d' as string]: '.1s' }}>
-            <span className="flex h-1 w-12 overflow-hidden rounded-full" aria-hidden="true"><i className="flex-1 bg-brand-red" /><i className="flex-1 bg-brand-green" /><i className="flex-1 bg-brand-blue" /></span>
-            One Beta Nation
-          </p>
-          <h1 className="font-display max-w-4xl text-[clamp(2rem,8.2vw,3.4rem)] font-bold leading-[1.02] md:text-[clamp(3.2rem,6vw,5.2rem)] tracking-[-0.01em] text-white">
-            <span className="line-mask"><span style={{ ['--d' as string]: '.1s' }}>Someone near you</span></span>
-            <span className="line-mask"><span style={{ ['--d' as string]: '.22s' }}>needs what you don’t.</span></span>
-          </h1>
-          <p className="hero-fade mt-6 max-w-xl text-lg leading-relaxed text-white/85 sm:text-xl" style={{ ['--d' as string]: '.5s' }}>
-            List an item in minutes. An admin checks it. Then it is ready for buyers in your community.
-          </p>
+          <div className="grid">
+            {HERO_SLIDES.map((h, i) => {
+              const Heading = i === 0 ? 'h1' : 'h2';
+              return (
+                <div key={h.src} className="slide-copy col-start-1 row-start-1" role="group" aria-roledescription="slide" aria-label={`${i + 1} of ${HERO_SLIDES.length}: ${h.kicker}`} style={{ animationDelay: `calc(var(--intro) + ${i * 6}s - 0.5s)` }}>
+                  <p className={`${i === 0 ? 'hero-fade ' : ''}mb-6 flex items-center gap-3 text-xs font-semibold uppercase tracking-[0.14em] text-white/80`} style={i === 0 ? { ['--d' as string]: '.1s' } : undefined}>
+                    <span className="flex h-1 w-12 overflow-hidden rounded-full" aria-hidden="true"><i className="flex-1 bg-brand-red" /><i className="flex-1 bg-brand-green" /><i className="flex-1 bg-brand-blue" /></span>
+                    {h.kicker}
+                  </p>
+                  <Heading className="font-display max-w-4xl text-[clamp(2rem,8.2vw,3.4rem)] font-bold leading-[1.02] md:text-[clamp(3.2rem,6vw,5.2rem)] tracking-[-0.01em] text-white">
+                    {h.lines.map((line, n) => i === 0
+                      ? <span key={line} className="line-mask"><span style={{ ['--d' as string]: `${0.1 + n * 0.12}s` }}>{line}</span></span>
+                      : <span key={line} className="block">{line}</span>)}
+                  </Heading>
+                  <p className={`${i === 0 ? 'hero-fade ' : ''}mt-6 max-w-xl text-lg leading-relaxed text-white/85 sm:text-xl`} style={i === 0 ? { ['--d' as string]: '.5s' } : undefined}>{h.body}</p>
+                </div>
+              );
+            })}
+          </div>
           <div className="hero-fade mt-9 flex flex-col gap-3 sm:flex-row" style={{ ['--d' as string]: '.65s' }}>
             <Link href="/list" className={`${BTN} gap-2 bg-brand-red text-white hover:bg-brand-green focus-visible:outline-white`}>List an item <ArrowUpRight size={18} aria-hidden="true" /></Link>
             <a href="#how" className={`${BTN} border border-white/40 bg-white/10 text-white backdrop-blur hover:border-white hover:bg-white hover:text-[#0A0A0A] focus-visible:outline-white`}>See how it works</a>
           </div>
           <div className="mt-10 flex gap-2" aria-hidden="true">
-            {[0, 1, 2, 3].map((i) => <span key={i} className="dot h-1 w-10 overflow-hidden rounded-full bg-white/25"><i className="block h-full w-full origin-left bg-white" style={{ animationDelay: `calc(var(--intro) + ${i * 6}s - 0.5s)` }} /></span>)}
+            {HERO_SLIDES.map((h, i) => <span key={h.src} className="dot h-1 w-10 overflow-hidden rounded-full bg-white/25"><i className="block h-full w-full origin-left bg-white" style={{ animationDelay: `calc(var(--intro) + ${i * 6}s - 0.5s)` }} /></span>)}
           </div>
         </div>
       </section>

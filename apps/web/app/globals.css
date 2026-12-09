@@ -24,6 +24,8 @@ html.no-intro { --intro: 0s; }
 @keyframes slide { 0% { opacity: 0; transform: scale(1.1); } 4% { opacity: 1; } 25% { opacity: 1; } 30% { opacity: 0; transform: scale(1); } 100% { opacity: 0; transform: scale(1); } }
 @keyframes dotfill { 0% { transform: scaleX(0); } 25% { transform: scaleX(1); } 25.1%, 100% { transform: scaleX(0); } }
 .slide { opacity: 0; animation: slide 24s linear infinite both; }
+@keyframes slidecopy { 0% { opacity: 0; transform: translateY(14px); } 4% { opacity: 1; transform: none; } 25% { opacity: 1; transform: none; } 29% { opacity: 0; transform: translateY(-10px); } 100% { opacity: 0; transform: translateY(-10px); } }
+.slide-copy { opacity: 0; animation: slidecopy 24s linear infinite both; }
 .dot i { transform: scaleX(0); animation: dotfill 24s linear infinite both; }
 
 /* Listing card: three states shown one at a time */
@@ -57,6 +59,8 @@ details[open] .plus { transform: rotate(45deg); }
   .intro { display: none; }
   :root { --intro: 0s; }
   .slide:first-child { opacity: 1 !important; }
+  .slide-copy { animation: none !important; opacity: 0 !important; }
+  .slide-copy:first-child { opacity: 1 !important; }
   .line-mask > span, .hero-fade, .settle { animation: none !important; opacity: 1 !important; transform: none !important; }
   .phone[data-mode='auto'] .chip:nth-child(3) { animation: none !important; opacity: 1; }
 }
